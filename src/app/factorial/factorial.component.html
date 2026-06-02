@@ -1,0 +1,34 @@
+<div class="contenedor">
+  <div class="tarjeta">
+    <h2 class="titulo">Factorial de un número</h2>
+    <p class="subtitulo">Ingresa un entero entre 0 y 20</p>
+
+    <div class="campo">
+      <label for="num">Número (n)</label>
+      <input
+        id="num"
+        type="number"
+        placeholder="Ej. 5"
+        min="0"
+        max="20"
+        [(ngModel)]="numero"
+      />
+    </div>
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+
+    <div class="botones">
+      <button class="btn-calcular" (click)="calcular()">Calcular</button>
+      <button class="btn-limpiar" (click)="limpiar()">Limpiar</button>
+    </div>
+
+    @if (resultado() !== null) {
+      <div class="resultado">
+        <span class="etiqueta">{{ numero() }}! =</span>
+        <span class="valor">{{ resultado() }}</span>
+      </div>
+    }
+  </div>
+</div>

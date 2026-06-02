@@ -1,0 +1,38 @@
+<div class="contenedor">
+  <div class="tarjeta">
+    <h2 class="titulo">Suma de dos números</h2>
+    <p class="subtitulo">Ingresa los valores y presiona Calcular</p>
+
+    <div class="campo">
+      <label for="num1">Número 1</label>
+      <input
+        id="num1"
+        type="number"
+        placeholder="Ej. 10"
+        [(ngModel)]="numero1"
+      />
+    </div>
+
+    <div class="campo">
+      <label for="num2">Número 2</label>
+      <input
+        id="num2"
+        type="number"
+        placeholder="Ej. 25"
+        [(ngModel)]="numero2"
+      />
+    </div>
+
+    <div class="botones">
+      <button class="btn-calcular" (click)="sumar()">Calcular</button>
+      <button class="btn-limpiar" (click)="limpiar()">Limpiar</button>
+    </div>
+
+    @if (resultado() !== null) {
+      <div class="resultado">
+        <span class="etiqueta">Resultado</span>
+        <span class="valor">{{ resultado() }}</span>
+      </div>
+    }
+  </div>
+</div>
